@@ -11,6 +11,7 @@ export default {
         'bounce-subtle': 'bounceSubtle 2s infinite',
         'pulse-glow': 'pulseGlow 2s ease-in-out infinite alternate',
         'slide-up': 'slideUp 0.5s ease-out',
+        'marquee': 'marquee 25s linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -29,6 +30,10 @@ export default {
         slideUp: {
           '0%': { opacity: '0', transform: 'translateY(50px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-100%)' },
         },
       },
       boxShadow: {

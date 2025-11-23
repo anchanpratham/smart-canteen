@@ -141,8 +141,8 @@ const App = () => {
                 break;
             case 'admin-login':
                 ComponentToRender = (
-                    <AdminLoginPage 
-                        onAdminLogin={() => handleLogin('admin')} 
+                    <AdminLoginPage
+                        onAdminLogin={() => handleLogin('admin')}
                         onBackToLogin={switchToLoginView}
                         apiBaseUrl={API_BASE_URL}
                     />
@@ -150,10 +150,15 @@ const App = () => {
                 break;
             case 'about':
                 ComponentToRender = (
-                    <div className="container py-5">
+                    <div className="max-w-7xl mx-auto w-full">
                         <AboutUs />
-                        <div className="text-center mt-4">
-                            <button className="btn btn-secondary" onClick={switchToLoginView}>Back to Login</button>
+                        <div className="text-center mt-8 mb-8">
+                            <button
+                                className="px-6 py-2 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors"
+                                onClick={switchToLoginView}
+                            >
+                                Back to Login
+                            </button>
                         </div>
                         <Footer setView={setCurrentView} />
                     </div>
@@ -161,10 +166,15 @@ const App = () => {
                 break;
             case 'contact':
                 ComponentToRender = (
-                    <div className="container py-5">
+                    <div className="max-w-7xl mx-auto w-full">
                         <Contact />
-                        <div className="text-center mt-4">
-                            <button className="btn btn-secondary" onClick={switchToLoginView}>Back to Login</button>
+                        <div className="text-center mt-8 mb-8">
+                            <button
+                                className="px-6 py-2 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors"
+                                onClick={switchToLoginView}
+                            >
+                                Back to Login
+                            </button>
                         </div>
                         <Footer setView={setCurrentView} />
                     </div>
@@ -172,10 +182,15 @@ const App = () => {
                 break;
             case 'support':
                 ComponentToRender = (
-                    <div className="container py-5">
+                    <div className="max-w-7xl mx-auto w-full">
                         <Support />
-                        <div className="text-center mt-4">
-                            <button className="btn btn-secondary" onClick={switchToLoginView}>Back to Login</button>
+                        <div className="text-center mt-8 mb-8">
+                            <button
+                                className="px-6 py-2 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors"
+                                onClick={switchToLoginView}
+                            >
+                                Back to Login
+                            </button>
                         </div>
                         <Footer setView={setCurrentView} />
                     </div>
@@ -196,16 +211,14 @@ const App = () => {
                 break;
         }
     }
-    
+
     // Determine if back button should be shown
     const showBackButton = isAuthenticated
         ? (currentView === 'menu' || currentView === 'confirmation')
         : (currentView === 'about' || currentView === 'contact' || currentView === 'support');
 
     return (
-        <div className="App d-flex flex-column min-vh-100">
-            {/* Injecting Bootstrap JS for Modals/Components */}
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <div className="App flex flex-col min-h-screen bg-gray-50 font-sans text-gray-900">
             <Header
                 isLoggedIn={isAuthenticated}
                 userRole={userRole}
@@ -218,7 +231,9 @@ const App = () => {
                 onSwitchToSignUp={switchToSignUpView}
                 onSwitchToAdminLogin={switchToAdminLoginView}
             />
-            {ComponentToRender}
+            <main className="flex-grow flex flex-col">
+                {ComponentToRender}
+            </main>
         </div>
     );
 };

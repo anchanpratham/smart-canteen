@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Lock, Loader, AlertTriangle, Utensils } from 'lucide-react';
+import { Mail, Lock, Loader, AlertTriangle, Utensils, ArrowRight } from 'lucide-react';
 import axios from 'axios';
 import Footer from './Footer';
 
@@ -33,108 +33,114 @@ const LoginPage = ({ onLogin, onSwitchToSignUp, apiBaseUrl, setView }) => {
     };
 
     return (
-        <div className="min-vh-100 d-flex flex-column" style={{ backgroundColor: '#f5f7fa' }}>
+        <div className="min-h-screen flex flex-col bg-gray-100 font-inter">
 
-            {/* 1. Content Added to Blank Space: Introductory Message */}
-            <div className="text-center py-5" style={{ background: 'linear-gradient(to top, #f5f7fa, #ffffff)' }}>
-                <div className="container">
-                    <h4 className="fw-light text-secondary mb-0">Welcome Back! Pre-order your tiffin and skip the queue.</h4>
-                </div>
-            </div>
+            {/* Main Content Area */}
+            <div className="flex-grow flex items-center justify-center px-4 py-12">
+                <div className="w-full max-w-md bg-white rounded-3xl shadow-lg border border-gray-200 overflow-hidden">
 
-            {/* 3. Login Card (Centered) */}
-            <div className="d-flex align-items-start justify-content-center flex-grow-1 px-3 pb-5 pt-3">
-                <div className="card shadow-lg border-0" style={{ maxWidth: '22rem', width: '100%', borderRadius: '1rem' }}>
-                    <div className="card-body p-4 p-md-5">
+                    {/* Header Section */}
+                    <div className="bg-gradient-to-r from-green-600 to-emerald-600 p-10 text-center">
+                        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/25 backdrop-blur-sm text-white mb-5 shadow-md">
+                            <Utensils className="w-10 h-10" />
+                        </div>
+                        <h1 className="text-4xl font-extrabold text-white tracking-wide">TIFFIN ON TIME</h1>
+                        <p className="text-green-100 mt-3 text-base font-semibold italic">
+                            "Skip the queue, not the meal."
+                        </p>
+                    </div>
 
-                        {/* Header Section */}
-                        <div className="text-center mb-4">
-                            <Utensils className="text-success mx-auto mb-3" style={{ width: '2rem', height: '2rem' }} />
-                            <h1 className="h4 fw-bold text-gray-900 mb-1">TIFFIN ON TIME</h1>
-                            <p className="lead fw-light text-muted small">"Order now, your idli is waiting for you!"</p>
+                    {/* Form Section */}
+                    <div className="p-10">
+                        <div className="mb-8 text-center">
+                            <h2 className="text-2xl font-bold text-gray-900">Welcome Back</h2>
+                            <p className="text-sm text-gray-500 mt-1">Sign in to your account</p>
                         </div>
 
-                        {/* Error Message - Placed before the form */}
                         {error && (
-                            <div className="alert alert-danger d-flex align-items-center py-2" role="alert">
-                                <AlertTriangle className="w-4 h-4 me-2" style={{ width: '1.25rem', height: '1.25rem' }} />
-                                <small>{error}</small>
+                            <div className="mb-6 p-4 rounded-lg bg-red-50 border border-red-200 flex items-start text-red-700 text-sm shadow-sm">
+                                <AlertTriangle className="w-5 h-5 mr-3 flex-shrink-0 mt-0.5" />
+                                <span>{error}</span>
                             </div>
                         )}
 
-                        {/* Form Section */}
-                        <form onSubmit={handleSubmit} className="mb-3">
-
-                            {/* Email Input */}
-                            <div className="mb-3">
-                                <div className="input-group input-group-lg">
-                                    <span className="input-group-text bg-white border-end-0">
-                                        <Mail className="w-5 h-5 text-secondary" style={{ width: '1.25rem', height: '1.25rem' }} />
-                                    </span>
+                        <form onSubmit={handleSubmit} className="space-y-6">
+                            <div>
+                                <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <Mail className="h-6 w-6 text-gray-400" />
+                                    </div>
                                     <input
                                         id="email"
                                         type="email"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
-                                        className="form-control border-start-0"
-                                        placeholder="College Email"
+                                        className="block w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-3 focus:ring-green-500 focus:border-transparent transition-all text-sm"
+                                        placeholder="admin@nmamit.in"
                                         required
                                         disabled={isSubmitting}
                                     />
                                 </div>
-                                <div className="form-text text-start ms-2 mt-1 small">Try: admin@nmamit.in for admin access</div>
                             </div>
 
-                            {/* Password Input */}
-                            <div className="mb-4">
-                                <div className="input-group input-group-lg">
-                                    <span className="input-group-text bg-white border-end-0">
-                                        <Lock className="w-5 h-5 text-secondary" style={{ width: '1.25rem', height: '1.25rem' }} />
-                                    </span>
+                            <div>
+                                <div className="flex justify-between items-center mb-2">
+                                    <label htmlFor="password" className="block text-sm font-semibold text-gray-700">Password</label>
+                                    <a href="#" className="text-xs font-medium text-green-600 hover:text-green-700 hover:underline">Forgot Password?</a>
+                                </div>
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <Lock className="h-6 w-6 text-gray-400" />
+                                    </div>
                                     <input
                                         id="password"
                                         type="password"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
-                                        className="form-control border-start-0"
-                                        placeholder="Password"
+                                        className="block w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-3 focus:ring-green-500 focus:border-transparent transition-all text-sm"
+                                        placeholder="••••••••"
                                         required
                                         disabled={isSubmitting}
                                     />
                                 </div>
                             </div>
 
-                            {/* Submit Button */}
-                            <div className="d-grid mb-3">
-                                <button
-                                    type="submit"
-                                    className={`btn btn-success btn-lg fw-bold ${isSubmitting ? 'disabled' : ''}`}
-                                    disabled={isSubmitting}
-                                >
-                                    {isSubmitting ? (
-                                        <>
-                                            <Loader className="w-5 h-5 me-2 animate-spin" style={{ width: '1.25rem', height: '1.25rem' }} />
-                                            Logging In...
-                                        </>
-                                    ) : (
-                                        'Log In'
-                                    )}
-                                </button>
-                            </div>
-
-                            {/* Additional Links - Moved to Header/Footer, simplified here */}
-                            <div className="d-flex justify-content-between small mt-3">
-                                <a href="#" className="text-secondary text-decoration-none">Forgot Password?</a>
-                                {/* Removed Admin/Signup buttons from card footer as they are now in the header */}
-                            </div>
+                            <button
+                                type="submit"
+                                className={`w-full flex justify-center items-center py-3 px-6 border border-transparent rounded-xl shadow-lg text-sm font-extrabold text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50 transition-all ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                disabled={isSubmitting}
+                            >
+                                {isSubmitting ? (
+                                    <>
+                                        <Loader className="w-5 h-5 mr-3 animate-spin" />
+                                        Logging In...
+                                    </>
+                                ) : (
+                                    <>
+                                        Log In
+                                        <ArrowRight className="ml-3 w-5 h-5" />
+                                    </>
+                                )}
+                            </button>
                         </form>
+
+                        <div className="mt-8 text-center">
+                            <p className="text-sm text-gray-600">
+                                Don't have an account?{' '}
+                                <button
+                                    onClick={onSwitchToSignUp}
+                                    className="font-extrabold text-green-600 hover:text-green-700 hover:underline transition-colors"
+                                >
+                                    Create an account
+                                </button>
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            {/* Footer */}
             <Footer setView={setView} />
-
         </div>
     );
 };

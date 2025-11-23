@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChefHat, Mail, Lock, User, ArrowRight, Loader, AlertTriangle, ArrowLeft } from 'lucide-react';
+import { ChefHat, Mail, Lock, User, ArrowRight, Loader, AlertTriangle, ArrowLeft, CheckCircle } from 'lucide-react';
 import axios from 'axios';
 
 const SignUpPage = ({ onSwitchToLogin, apiBaseUrl }) => {
@@ -55,173 +55,202 @@ const SignUpPage = ({ onSwitchToLogin, apiBaseUrl }) => {
     };
 
     return (
-        <div className="flex justify-center items-center min-h-screen pt-16 pb-16 px-4 bg-gradient-to-br from-pink-100 via-pink-50 to-purple-100">
-            <div className="w-full max-w-md card-modern animate-fade-in hover:shadow-elegant transition-all duration-500">
+        // Added subtle background pattern and slightly darker base color
+        <div className="min-h-screen flex flex-col bg-gray-50 font-sans relative overflow-hidden">
+            <div className="absolute inset-0 bg-repeat opacity-[0.03]" style={{ backgroundImage: "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNDQUNGRiI+PHBhdGggZD0iTTMwIDEwSDB2MzBoNDBWMHYtMTBaIi8+PC9nPjwvZz48L3N2Zz4=')" }}></div>
 
-                {/* Header Section with Enhanced Design */}
-                <div className="text-center mb-8 relative">
-                    <div className="absolute inset-0 bg-gradient-to-r from-indigo-400/20 to-purple-400/20 rounded-t-3xl"></div>
-                    <div className="relative z-10 pt-6 pb-4">
-                        <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full shadow-lg animate-pulse-glow mb-4">
-                            <ChefHat className="w-10 h-10 text-white" />
+            <div className="flex-grow flex items-center justify-center px-4 py-16 relative z-10">
+                <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-gray-100/50 overflow-hidden transform transition duration-500 hover:shadow-3xl">
+
+                    {/* Header Section - Enhanced Gradient and Shadow */}
+                    <div className="bg-gradient-to-br from-indigo-700 to-purple-600 p-12 text-center relative overflow-hidden">
+                        {/* Abstract shape for flair */}
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/20 rounded-full transform translate-x-1/2 -translate-y-1/2"></div>
+                        <div className="relative z-10">
+                            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/30 backdrop-blur-sm text-white mb-5 shadow-xl border border-white/50">
+                                <ChefHat className="w-10 h-10 transform -rotate-6" />
+                            </div>
+                            <h1 className="text-4xl font-extrabold text-white tracking-tight">
+                                Tiffin Time Sign Up
+                            </h1>
+                            <p className="text-indigo-200 mt-3 text-base font-medium italic">
+                                "The perfect meal is just a click away."
+                            </p>
                         </div>
-                        <div className="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 tracking-wider mb-2">
-                            SIGN UP
-                        </div>
-                        <p className="text-sm text-gray-600 italic font-medium">"Join TIFFIN ON TIME today!"</p>
                     </div>
-                </div>
 
-                {/* Form Section */}
-                <form onSubmit={handleSubmit} className="space-y-6 px-2">
+                    {/* Form Section */}
+                    <div className="p-10 sm:p-12">
 
-                    {/* Name Input */}
-                    <div className="space-y-2">
-                        <label className="block text-gray-700 text-sm font-semibold tracking-wide" htmlFor="name">
-                            Full Name
-                        </label>
-                        <div className="relative">
-                            <input
-                                id="name"
-                                name="name"
-                                type="text"
-                                value={formData.name}
-                                onChange={handleChange}
-                                className="input-modern w-full pr-12"
-                                placeholder="Enter your full name"
-                                required
+                        {/* Error Alert - More prominent shadow and color */}
+                        {error && (
+                            <div className="mb-8 p-4 rounded-xl bg-red-50 border border-red-300 flex items-start text-red-800 text-sm font-medium shadow-md transition duration-300 ease-in-out">
+                                <AlertTriangle className="w-5 h-5 mr-3 flex-shrink-0 mt-0.5 text-red-500" />
+                                <span className='leading-relaxed'>{error}</span>
+                            </div>
+                        )}
+
+                        {/* Success Alert - Uses CheckCircle icon */}
+                        {success && (
+                            <div className="mb-8 p-4 rounded-xl bg-green-50 border border-green-300 flex items-start text-green-800 text-sm font-medium shadow-md transition duration-300 ease-in-out">
+                                <CheckCircle className="w-5 h-5 mr-3 flex-shrink-0 mt-0.5 text-green-500" />
+                                <span className='leading-relaxed'>{success}</span>
+                            </div>
+                        )}
+
+                        <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-7">
+
+                            {/* Input Field Helper Component (for cleaner structure) */}
+                            {({ icon: Icon, label, id, ...props }) => (
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2" htmlFor={id}>
+                                        {label}
+                                    </label>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                            <Icon className="h-5 w-5 text-gray-400" />
+                                        </div>
+                                        <input
+                                            id={id}
+                                            {...props}
+                                            className="block w-full pl-11 pr-4 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-indigo-200/50 focus:border-indigo-600 transition duration-200 ease-in-out text-base disabled:bg-gray-50 disabled:cursor-not-allowed"
+                                        />
+                                    </div>
+                                    {id === 'email' && (
+                                        <p className="mt-1 text-xs text-gray-500/80 font-medium">Must end with @nmamit.in</p>
+                                    )}
+                                </div>
+                            )}
+
+                            {/* Name Input */}
+                            {/* Replaced with a cleaner structure (not a real component, just for presentation) */}
+                            <div className="space-y-1">
+                                <label className="block text-sm font-medium text-gray-700" htmlFor="name">
+                                    Full Name
+                                </label>
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <User className="h-5 w-5 text-gray-400" />
+                                    </div>
+                                    <input
+                                        id="name"
+                                        name="name"
+                                        type="text"
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        className="block w-full pl-11 pr-4 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-indigo-200/50 focus:border-indigo-600 transition duration-200 ease-in-out text-base disabled:bg-gray-50 disabled:cursor-not-allowed"
+                                        placeholder="Enter your full name"
+                                        required
+                                        disabled={isSubmitting}
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Email Input */}
+                            <div className="space-y-1">
+                                <label className="block text-sm font-medium text-gray-700" htmlFor="email">
+                                    College Email
+                                </label>
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <Mail className="h-5 w-5 text-gray-400" />
+                                    </div>
+                                    <input
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        className="block w-full pl-11 pr-4 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-indigo-200/50 focus:border-indigo-600 transition duration-200 ease-in-out text-base disabled:bg-gray-50 disabled:cursor-not-allowed"
+                                        placeholder="user@nmamit.in"
+                                        required
+                                        disabled={isSubmitting}
+                                    />
+                                </div>
+                                <p className="mt-1 text-xs text-gray-500/80 font-medium">Must end with @nmamit.in</p>
+                            </div>
+
+                            {/* Password Input */}
+                            <div className="space-y-1">
+                                <label className="block text-sm font-medium text-gray-700" htmlFor="password">
+                                    Password
+                                </label>
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <Lock className="h-5 w-5 text-gray-400" />
+                                    </div>
+                                    <input
+                                        id="password"
+                                        name="password"
+                                        type="password"
+                                        value={formData.password}
+                                        onChange={handleChange}
+                                        className="block w-full pl-11 pr-4 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-indigo-200/50 focus:border-indigo-600 transition duration-200 ease-in-out text-base disabled:bg-gray-50 disabled:cursor-not-allowed"
+                                        placeholder="Min 8 chars, letters & numbers"
+                                        required
+                                        disabled={isSubmitting}
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Confirm Password Input */}
+                            <div className="space-y-1">
+                                <label className="block text-sm font-medium text-gray-700" htmlFor="confirmPassword">
+                                    Confirm Password
+                                </label>
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <Lock className="h-5 w-5 text-gray-400" />
+                                    </div>
+                                    <input
+                                        id="confirmPassword"
+                                        name="confirmPassword"
+                                        type="password"
+                                        value={formData.confirmPassword}
+                                        onChange={handleChange}
+                                        className="block w-full pl-11 pr-4 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-indigo-200/50 focus:border-indigo-600 transition duration-200 ease-in-out text-base disabled:bg-gray-50 disabled:cursor-not-allowed"
+                                        placeholder="Re-enter your password"
+                                        required
+                                        disabled={isSubmitting}
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Submit Button - Enhanced with scale effect and shadow */}
+                            <button
+                                type="submit"
+                                className={`w-full flex justify-center items-center py-3.5 px-6 border border-transparent rounded-xl shadow-lg text-lg font-bold text-white transition-all transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-70 ${isSubmitting ? 'bg-indigo-500 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 shadow-indigo-500/50'}`}
                                 disabled={isSubmitting}
-                            />
-                            <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                                <User className="w-5 h-5" />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Email Input */}
-                    <div className="space-y-2">
-                        <label className="block text-gray-700 text-sm font-semibold tracking-wide" htmlFor="email">
-                            College Email
-                        </label>
-                        <div className="relative">
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                className="input-modern w-full pr-12"
-                                placeholder="user@nmamit.in"
-                                required
-                                disabled={isSubmitting}
-                            />
-                            <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                                <Mail className="w-5 h-5" />
-                            </div>
-                        </div>
-                        <p className="text-xs text-gray-500">Must end with @nmamit.in</p>
-                    </div>
-
-                    {/* Password Input */}
-                    <div className="space-y-2">
-                        <label className="block text-gray-700 text-sm font-semibold tracking-wide" htmlFor="password">
-                            Password
-                        </label>
-                        <div className="relative">
-                            <input
-                                id="password"
-                                name="password"
-                                type="password"
-                                value={formData.password}
-                                onChange={handleChange}
-                                className="input-modern w-full pr-12"
-                                placeholder="Min 8 chars, letters & numbers"
-                                required
-                                disabled={isSubmitting}
-                            />
-                            <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                                <Lock className="w-5 h-5" />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Confirm Password Input */}
-                    <div className="space-y-2">
-                        <label className="block text-gray-700 text-sm font-semibold tracking-wide" htmlFor="confirmPassword">
-                            Confirm Password
-                        </label>
-                        <div className="relative">
-                            <input
-                                id="confirmPassword"
-                                name="confirmPassword"
-                                type="password"
-                                value={formData.confirmPassword}
-                                onChange={handleChange}
-                                className="input-modern w-full pr-12"
-                                placeholder="Re-enter your password"
-                                required
-                                disabled={isSubmitting}
-                            />
-                            <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                                <Lock className="w-5 h-5" />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Error Message */}
-                    {error && (
-                        <div className="bg-gradient-to-r from-red-50 to-pink-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm font-medium animate-fade-in shadow-sm">
-                            <div className="flex items-center space-x-2">
-                                <AlertTriangle className="w-5 h-5 text-red-500" />
-                                <span>{error}</span>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Success Message */}
-                    {success && (
-                        <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl text-sm font-medium animate-fade-in shadow-sm">
-                            <div className="flex items-center space-x-2">
-                                <span>{success}</span>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Submit Button */}
-                    <div className="space-y-4 pt-2">
-                        <button
-                            type="submit"
-                            className={`w-full py-4 px-6 rounded-xl font-bold text-white shadow-lg transition-all duration-300 transform ${isSubmitting ? 'bg-gradient-to-r from-gray-400 to-gray-500 cursor-not-allowed' : 'bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 active:scale-95 hover:shadow-xl animate-pulse-glow'}`}
-                            disabled={isSubmitting}
-                        >
-                            <span className="flex items-center justify-center space-x-2">
+                            >
                                 {isSubmitting ? (
                                     <>
-                                        <Loader className="w-5 h-5 animate-spin" />
-                                        <span>Creating Account...</span>
+                                        <Loader className="w-5 h-5 mr-3 animate-spin" />
+                                        Creating Account...
                                     </>
                                 ) : (
                                     <>
-                                        <span>Sign Up</span>
-                                        <ArrowRight className="w-5 h-5" />
+                                        Sign Up
+                                        <ArrowRight className="w-5 h-5 ml-3" />
                                     </>
                                 )}
-                            </span>
-                        </button>
-
-                        {/* Switch to Login */}
-                        <div className="text-center">
-                            <button
-                                type="button"
-                                onClick={onSwitchToLogin}
-                                className="text-sm text-indigo-600 hover:text-purple-600 font-medium transition-colors duration-200 flex items-center justify-center space-x-1"
-                            >
-                                <ArrowLeft className="w-4 h-4" />
-                                <span>Already have an account? Log in</span>
                             </button>
-                        </div>
+
+                            {/* Switch to Login Button - More prominent */}
+                            <div className="pt-4 text-center">
+                                <button
+                                    type="button"
+                                    onClick={onSwitchToLogin}
+                                    className="text-base text-indigo-700 hover:text-indigo-800 font-extrabold transition-colors flex items-center justify-center w-full group"
+                                >
+                                    <ArrowLeft className="w-5 h-5 mr-3 group-hover:-translate-x-1 transition-transform" />
+                                    <span className='border-b-2 border-transparent group-hover:border-indigo-700 transition-colors duration-200'>
+                                        Already have an account? Log in
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
                     </div>
-                </form>
+                </div>
             </div>
         </div>
     );

@@ -11,13 +11,19 @@ const Footer = ({ setView }) => {
     ];
 
     return (
-        <footer className="gradient-footer text-white overflow-hidden shadow-inner mt-auto animate-slide-up bg-dark">
+        <footer className="bg-gray-900 text-white overflow-hidden shadow-inner mt-auto animate-slide-up">
             <div className="py-6">
                 {/* Animated Quote Marquee */}
-                <div className="marquee-container">
-                    <div className="marquee-text">
+                <div className="w-full overflow-hidden relative bg-gray-800/50 py-3 mb-8">
+                    <div className="whitespace-nowrap animate-marquee inline-block">
                         {quotes.map((quote, index) => (
-                            <span key={index} className="mx-8">
+                            <span key={index} className="mx-8 text-sm font-medium text-gray-300">
+                                {quote}
+                            </span>
+                        ))}
+                        {/* Duplicate for seamless loop */}
+                        {quotes.map((quote, index) => (
+                            <span key={`dup-${index}`} className="mx-8 text-sm font-medium text-gray-300">
                                 {quote}
                             </span>
                         ))}
@@ -25,50 +31,54 @@ const Footer = ({ setView }) => {
                 </div>
 
                 {/* Footer Links and Info */}
-                <div className="container-fluid mt-6">
-                    <div className="row justify-content-around g-5 text-center">
-                        <div className="col-md-4 mb-4">
-                            <h3 className="text-xl font-bold text-white uppercase tracking-wider">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+
+                        {/* Brand Section */}
+                        <div className="flex flex-col items-center md:items-start">
+                            <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-400 uppercase tracking-wider mb-2">
                                 TIFFIN ON TIME
                             </h3>
-                            <p className="text-white text-sm">
-                                Your trusted college canteen partner
+                            <p className="text-gray-400 text-sm max-w-xs">
+                                Your trusted college canteen partner. Bringing delicious meals right to your fingertips.
                             </p>
                         </div>
 
-                        <div className="col-md-6 mb-4">
-                            <h4 className="text-lg font-semibold text-white uppercase tracking-wide">
+                        {/* Quick Links */}
+                        <div className="flex flex-col items-center">
+                            <h4 className="text-lg font-semibold text-white uppercase tracking-wide mb-4">
                                 Quick Links
                             </h4>
-                            <div className="d-flex flex-column align-items-center">
-                                <button onClick={() => setView('about')} className="btn btn-link text-white hover:text-white p-0 mb-1 text-decoration-none">
+                            <div className="flex flex-col space-y-2">
+                                <button onClick={() => setView('about')} className="text-gray-400 hover:text-green-400 transition-colors duration-200 text-sm font-medium">
                                     About Us
                                 </button>
-                                <button onClick={() => setView('contact')} className="btn btn-link text-white hover:text-white p-0 mb-1 text-decoration-none">
+                                <button onClick={() => setView('contact')} className="text-gray-400 hover:text-green-400 transition-colors duration-200 text-sm font-medium">
                                     Contact
                                 </button>
-                                <button onClick={() => setView('support')} className="btn btn-link text-white hover:text-white p-0 text-decoration-none">
+                                <button onClick={() => setView('support')} className="text-gray-400 hover:text-green-400 transition-colors duration-200 text-sm font-medium">
                                     Support
                                 </button>
                             </div>
                         </div>
 
-                        <div className="col-md-4 mb-4">
-                            <h4 className="text-lg font-semibold text-white uppercase tracking-wide">
+                        {/* Social & Copyright */}
+                        <div className="flex flex-col items-center md:items-end">
+                            <h4 className="text-lg font-semibold text-white uppercase tracking-wide mb-4">
                                 Connect
                             </h4>
-                            <div className="d-flex justify-content-center space-x-4">
-                                <a href="#" className="text-white hover:text-white transition-all duration-200 hover:scale-110">
+                            <div className="flex space-x-4 mb-4">
+                                <a href="#" className="p-2 rounded-full bg-gray-800 text-gray-400 hover:text-white hover:bg-green-600 transition-all duration-300 transform hover:scale-110">
                                     <Twitter className="w-5 h-5" />
                                 </a>
-                                <a href="#" className="text-white hover:text-white transition-all duration-200 hover:scale-110">
+                                <a href="#" className="p-2 rounded-full bg-gray-800 text-gray-400 hover:text-white hover:bg-pink-600 transition-all duration-300 transform hover:scale-110">
                                     <Instagram className="w-5 h-5" />
                                 </a>
-                                <a href="#" className="text-white hover:text-white transition-all duration-200 hover:scale-110">
+                                <a href="#" className="p-2 rounded-full bg-gray-800 text-gray-400 hover:text-white hover:bg-blue-600 transition-all duration-300 transform hover:scale-110">
                                     <Globe className="w-5 h-5" />
                                 </a>
                             </div>
-                            <p className="text-white text-xs mt-4">
+                            <p className="text-gray-500 text-xs">
                                 © 2025 TIFFIN ON TIME. All rights reserved.
                             </p>
                         </div>
