@@ -136,8 +136,13 @@ const App = () => {
         // Not authenticated: show login/signup/admin login forms
         switch (currentView) {
             case 'signup':
-                // Assuming you have a SignUpPage component
-                ComponentToRender = <SignUpPage onLogin={handleLogin} switchToLogin={switchToLoginView} apiBaseUrl={API_BASE_URL} />;
+                ComponentToRender = (
+                    <SignUpPage 
+                        onSwitchToLogin={switchToLoginView} 
+                        apiBaseUrl={API_BASE_URL}
+                        onLogin={handleLogin}
+                    />
+                );
                 break;
             case 'admin-login':
                 ComponentToRender = (
@@ -218,20 +223,21 @@ const App = () => {
         : (currentView === 'about' || currentView === 'contact' || currentView === 'support');
 
     return (
-        <div className="App flex flex-col min-h-screen bg-gray-50 font-sans text-gray-900">
+        <div className="App flex flex-col min-h-screen font-sans text-gray-900 relative">
             <Header
                 isLoggedIn={isAuthenticated}
                 userRole={userRole}
                 onLogout={handleLogout}
                 onBackToHome={handleBackToHome}
-                siteName="Smart Canteen"
+                siteName="TIFFIN ON TIME"
                 showBackButton={showBackButton}
                 onBack={handleBack}
                 currentView={currentView}
                 onSwitchToSignUp={switchToSignUpView}
                 onSwitchToAdminLogin={switchToAdminLoginView}
+                onSwitchToLogin={switchToLoginView}
             />
-            <main className="flex-grow flex flex-col">
+            <main className="grow flex flex-col relative z-0">
                 {ComponentToRender}
             </main>
         </div>

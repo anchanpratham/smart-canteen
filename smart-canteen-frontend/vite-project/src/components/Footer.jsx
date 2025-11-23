@@ -11,22 +11,24 @@ const Footer = ({ setView }) => {
     ];
 
     return (
-        <footer className="bg-gray-900 text-white overflow-hidden shadow-inner mt-auto animate-slide-up">
+        <footer className="glass-dark text-white overflow-hidden shadow-modern mt-auto animate-slide-up border-t border-white/10">
             <div className="py-6">
                 {/* Animated Quote Marquee */}
-                <div className="w-full overflow-hidden relative bg-gray-800/50 py-3 mb-8">
-                    <div className="whitespace-nowrap animate-marquee inline-block">
-                        {quotes.map((quote, index) => (
-                            <span key={index} className="mx-8 text-sm font-medium text-gray-300">
-                                {quote}
-                            </span>
-                        ))}
-                        {/* Duplicate for seamless loop */}
-                        {quotes.map((quote, index) => (
-                            <span key={`dup-${index}`} className="mx-8 text-sm font-medium text-gray-300">
-                                {quote}
-                            </span>
-                        ))}
+                <div className="w-full overflow-hidden relative bg-black/30 backdrop-blur-sm py-4 mb-8 border-y border-white/10">
+                    <div className="marquee-container">
+                        <div className="whitespace-nowrap animate-marquee inline-block">
+                            {quotes.map((quote, index) => (
+                                <span key={index} className="mx-8 text-sm font-semibold text-gray-200">
+                                    {quote}
+                                </span>
+                            ))}
+                            {/* Duplicate for seamless loop */}
+                            {quotes.map((quote, index) => (
+                                <span key={`dup-${index}`} className="mx-8 text-sm font-semibold text-gray-200">
+                                    {quote}
+                                </span>
+                            ))}
+                        </div>
                     </div>
                 </div>
 
@@ -36,27 +38,27 @@ const Footer = ({ setView }) => {
 
                         {/* Brand Section */}
                         <div className="flex flex-col items-center md:items-start">
-                            <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-400 uppercase tracking-wider mb-2">
-                                TIFFIN ON TIME
+                            <h3 className="text-xl font-black gradient-text-food uppercase tracking-wider mb-3">
+                                TIFFIN ON TIME 🍽️
                             </h3>
-                            <p className="text-gray-400 text-sm max-w-xs">
+                            <p className="text-gray-300 text-sm max-w-xs font-medium leading-relaxed">
                                 Your trusted college canteen partner. Bringing delicious meals right to your fingertips.
                             </p>
                         </div>
 
                         {/* Quick Links */}
                         <div className="flex flex-col items-center">
-                            <h4 className="text-lg font-semibold text-white uppercase tracking-wide mb-4">
+                            <h4 className="text-lg font-black text-white uppercase tracking-wide mb-4">
                                 Quick Links
                             </h4>
-                            <div className="flex flex-col space-y-2">
-                                <button onClick={() => setView('about')} className="text-gray-400 hover:text-green-400 transition-colors duration-200 text-sm font-medium">
+                            <div className="flex flex-col space-y-3">
+                                <button onClick={() => setView('about')} className="text-gray-300 hover:text-orange-400 transition-all duration-300 text-sm font-semibold hover:translate-x-1 transform">
                                     About Us
                                 </button>
-                                <button onClick={() => setView('contact')} className="text-gray-400 hover:text-green-400 transition-colors duration-200 text-sm font-medium">
+                                <button onClick={() => setView('contact')} className="text-gray-300 hover:text-orange-400 transition-all duration-300 text-sm font-semibold hover:translate-x-1 transform">
                                     Contact
                                 </button>
-                                <button onClick={() => setView('support')} className="text-gray-400 hover:text-green-400 transition-colors duration-200 text-sm font-medium">
+                                <button onClick={() => setView('support')} className="text-gray-300 hover:text-orange-400 transition-all duration-300 text-sm font-semibold hover:translate-x-1 transform">
                                     Support
                                 </button>
                             </div>
@@ -64,21 +66,21 @@ const Footer = ({ setView }) => {
 
                         {/* Social & Copyright */}
                         <div className="flex flex-col items-center md:items-end">
-                            <h4 className="text-lg font-semibold text-white uppercase tracking-wide mb-4">
+                            <h4 className="text-lg font-black text-white uppercase tracking-wide mb-4">
                                 Connect
                             </h4>
                             <div className="flex space-x-4 mb-4">
-                                <a href="#" className="p-2 rounded-full bg-gray-800 text-gray-400 hover:text-white hover:bg-green-600 transition-all duration-300 transform hover:scale-110">
+                                <a href="#" className="p-3 rounded-full glass-effect bg-white/10 text-gray-300 hover:text-white hover:bg-blue-500/80 transition-all duration-300 transform hover:scale-110 hover:rotate-12 shadow-sm hover:shadow-md">
                                     <Twitter className="w-5 h-5" />
                                 </a>
-                                <a href="#" className="p-2 rounded-full bg-gray-800 text-gray-400 hover:text-white hover:bg-pink-600 transition-all duration-300 transform hover:scale-110">
+                                <a href="#" className="p-3 rounded-full glass-effect bg-white/10 text-gray-300 hover:text-white hover:bg-pink-500/80 transition-all duration-300 transform hover:scale-110 hover:rotate-12 shadow-sm hover:shadow-md">
                                     <Instagram className="w-5 h-5" />
                                 </a>
-                                <a href="#" className="p-2 rounded-full bg-gray-800 text-gray-400 hover:text-white hover:bg-blue-600 transition-all duration-300 transform hover:scale-110">
+                                <a href="#" className="p-3 rounded-full glass-effect bg-white/10 text-gray-300 hover:text-white hover:bg-cyan-500/80 transition-all duration-300 transform hover:scale-110 hover:rotate-12 shadow-sm hover:shadow-md">
                                     <Globe className="w-5 h-5" />
                                 </a>
                             </div>
-                            <p className="text-gray-500 text-xs">
+                            <p className="text-gray-400 text-xs font-medium">
                                 © 2025 TIFFIN ON TIME. All rights reserved.
                             </p>
                         </div>

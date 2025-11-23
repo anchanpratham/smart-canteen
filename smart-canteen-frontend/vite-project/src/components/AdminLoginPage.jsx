@@ -106,16 +106,16 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
 
             {/* Decorative Background Elements */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-                <div className="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-gradient-to-br from-indigo-200/30 to-blue-200/30 blur-3xl"></div>
-                <div className="absolute top-[20%] -right-[10%] w-[40%] h-[40%] rounded-full bg-gradient-to-tr from-purple-200/20 to-pink-200/20 blur-3xl"></div>
+                <div className="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-gradient-to-br from-orange-200/30 to-amber-200/30 blur-3xl"></div>
+                <div className="absolute top-[20%] -right-[10%] w-[40%] h-[40%] rounded-full bg-gradient-to-tr from-red-200/20 to-orange-200/20 blur-3xl"></div>
             </div>
 
             {/* Header */}
             <header className="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-20 border-b border-white/50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                    <div className="flex items-center text-indigo-900 font-black text-xl tracking-tight">
-                        <ChefHat className="w-6 h-6 mr-2 text-indigo-600" />
-                        TIFFIN ON TIME <span className="ml-2 px-2 py-0.5 bg-indigo-100 text-indigo-700 text-xs rounded-full font-bold uppercase tracking-wider">Admin</span>
+                        <div className="flex items-center text-orange-900 font-black text-xl tracking-tight">
+                        <ChefHat className="w-6 h-6 mr-2 text-orange-600" />
+                        TIFFIN ON TIME <span className="ml-2 px-2 py-0.5 bg-orange-100 text-orange-700 text-xs rounded-full font-bold uppercase tracking-wider">Admin</span>
                     </div>
                 </div>
             </header>
@@ -127,7 +127,7 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
                     {/* Back to Login Button */}
                     <button
                         onClick={onBackToLogin}
-                        className="absolute top-6 left-6 flex items-center text-sm font-medium text-gray-500 hover:text-indigo-600 transition-colors group"
+                                    className="absolute top-6 left-6 flex items-center text-sm font-medium text-gray-500 hover:text-orange-600 transition-colors group"
                     >
                         <ArrowLeft className="w-4 h-4 mr-1 group-hover:-translate-x-1 transition-transform" />
                         User Portal
@@ -137,7 +137,7 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
 
                         {/* Header Section */}
                         <div className="text-center mb-8 animate-fade-in">
-                            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-indigo-500 to-blue-600 text-white mb-6 shadow-lg animate-bounce-subtle">
+                            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-orange-500 to-red-600 text-white mb-6 shadow-lg animate-bounce-subtle">
                                 <Lock className="w-10 h-10" />
                             </div>
                             <h2 className="text-3xl font-black text-gray-900 mb-2 tracking-tight">Admin Access</h2>
@@ -160,13 +160,13 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
                                 <label className="block text-sm font-bold text-gray-700 mb-2 ml-1">Admin Email</label>
                                 <div className="relative transition-all duration-300 transform group-focus-within:scale-[1.02]">
                                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                        <Mail className="h-5 w-5 text-gray-400 group-focus-within:text-indigo-500 transition-colors" />
+                                        <Mail className="h-5 w-5 text-gray-400 group-focus-within:text-orange-500 transition-colors" />
                                     </div>
                                     <input
                                         type="email"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
-                                        className="block w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-xl leading-5 bg-gray-50/50 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all duration-200 font-medium"
+                                        className="block w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-xl leading-5 bg-gray-50/50 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all duration-200 font-medium"
                                         placeholder="admin@nmamit.in"
                                         required
                                         disabled={isSubmitting}
@@ -185,7 +185,7 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
                                         type="password"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
-                                        className="block w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-xl leading-5 bg-gray-50/50 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all duration-200 font-medium"
+                                        className="block w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-xl leading-5 bg-gray-50/50 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all duration-200 font-medium"
                                         placeholder="••••••••"
                                         required
                                         disabled={isSubmitting}
@@ -196,7 +196,7 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
                             {/* Submit Button */}
                             <button
                                 type="submit"
-                                className={`w-full flex justify-center items-center py-4 px-6 border border-transparent rounded-xl shadow-lg text-base font-bold text-white bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/30 transition-all duration-300 transform hover:-translate-y-1 active:scale-[0.98] ${isSubmitting ? 'opacity-75 cursor-not-allowed' : ''}`}
+                                className={`w-full flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-md text-sm font-semibold text-white bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 focus:outline-none focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 transform hover:-translate-y-0.5 active:scale-[0.98] btn-modern ${isSubmitting ? 'opacity-75 cursor-not-allowed' : ''}`}
                                 disabled={isSubmitting}
                             >
                                 {isSubmitting ? (
@@ -219,7 +219,7 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
                             <button
                                 type="button"
                                 onClick={() => setShowRegisterModal(true)}
-                                className="text-indigo-600 hover:text-indigo-800 font-bold text-sm flex items-center justify-center mx-auto transition-colors hover:underline"
+                                className="text-orange-600 hover:text-orange-800 font-bold text-sm flex items-center justify-center mx-auto transition-colors hover:underline"
                             >
                                 <UserPlus className="w-4 h-4 mr-2" />
                                 Register New Admin
@@ -234,7 +234,7 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
                 <div className="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
                     <div className="flex items-center justify-center min-h-screen px-4 text-center sm:block sm:p-0">
                         {/* Background overlay */}
-                        <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" aria-hidden="true" onClick={handleModalClose}></div>
+                        {/* <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" aria-hidden="true" onClick={handleModalClose}></div> */}
 
                         {/* Modal panel */}
                         <span className="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
@@ -271,7 +271,7 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
                                                 <input
                                                     type="text"
                                                     id="registerName"
-                                                    className="block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all"
+                                                    className="block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 sm:text-sm transition-all"
                                                     placeholder="Enter your name"
                                                     value={registerName}
                                                     onChange={(e) => setRegisterName(e.target.value)}
@@ -284,7 +284,7 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
                                                 <input
                                                     type="email"
                                                     id="registerEmail"
-                                                    className="block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all"
+                                                    className="block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 sm:text-sm transition-all"
                                                     placeholder="admin@nmamit.in"
                                                     value={registerEmail}
                                                     onChange={(e) => setRegisterEmail(e.target.value)}
@@ -334,7 +334,7 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
                                     <button
                                         type="submit"
                                         form="adminRegisterForm"
-                                        className={`w-full inline-flex justify-center rounded-xl border border-transparent shadow-lg px-6 py-3 bg-gradient-to-r from-indigo-600 to-blue-600 text-base font-bold text-white hover:from-indigo-700 hover:to-blue-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/30 sm:ml-3 sm:w-auto sm:text-sm transition-all transform hover:-translate-y-0.5 ${isRegistering ? 'opacity-75 cursor-not-allowed' : ''}`}
+                                        className={`w-full inline-flex justify-center rounded-lg border border-transparent shadow-md px-4 py-2 bg-gradient-to-r from-orange-600 to-red-600 text-sm font-semibold text-white hover:from-orange-700 hover:to-red-700 focus:outline-none focus:ring-2 focus:ring-orange-500/30 sm:ml-3 sm:w-auto transition-all transform hover:-translate-y-0.5 btn-modern ${isRegistering ? 'opacity-75 cursor-not-allowed' : ''}`}
                                         disabled={isRegistering}
                                     >
                                         {isRegistering ? (
@@ -349,7 +349,7 @@ const AdminLoginPage = ({ onAdminLogin, onBackToLogin, apiBaseUrl }) => {
                                 )}
                                 <button
                                     type="button"
-                                    className="mt-3 w-full inline-flex justify-center rounded-xl border border-gray-300 shadow-sm px-6 py-3 bg-white text-base font-bold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors"
+                                    className="mt-3 w-full inline-flex justify-center rounded-lg border border-gray-300 shadow-sm px-4 py-2 bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 sm:mt-0 sm:ml-3 sm:w-auto transition-colors"
                                     onClick={handleModalClose}
                                 >
                                     Close

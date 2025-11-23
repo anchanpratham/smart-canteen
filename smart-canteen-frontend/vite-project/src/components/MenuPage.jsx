@@ -161,28 +161,28 @@ const MenuPage = ({ apiBaseUrl, selectedHotel, handlePlaceOrderSuccess, handleBa
                 <div>
                     <button
                         onClick={handleBackToHome}
-                        className="flex items-center text-gray-500 hover:text-indigo-600 transition-colors mb-2 group"
+                        className="flex items-center text-gray-600 hover:text-orange-600 transition-colors mb-3 group font-semibold"
                     >
-                        <ArrowLeft className="w-4 h-4 mr-1 group-hover:-translate-x-1 transition-transform" />
+                        <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
                         Back to Hotels
                     </button>
-                    <h2 className="text-3xl font-bold text-gray-900 flex items-center">
-                        <Utensils className="w-8 h-8 mr-3 text-indigo-600" />
-                        Menu for {selectedHotel?.name || '...'}
+                    <h2 className="text-4xl font-black gradient-text-food flex items-center mb-2">
+                        <Utensils className="w-10 h-10 mr-3 text-orange-600" />
+                        Menu for {selectedHotel?.name || '...'} 🍽️
                     </h2>
-                    <p className="text-gray-500 mt-1">Order your favorite college canteen food!</p>
+                    <p className="text-gray-600 mt-1 font-medium">Order your favorite college canteen food!</p>
                 </div>
             </div>
 
             {/* Error Messages */}
             {error && (
-                <div className="mb-8 bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 text-yellow-800 px-6 py-4 rounded-xl text-sm font-medium shadow-sm animate-fade-in flex items-center">
+                <div className="mb-8 glass-effect bg-gradient-to-r from-yellow-50/80 to-orange-50/80 border border-yellow-200/50 text-yellow-800 px-6 py-4 rounded-xl text-sm font-semibold shadow-modern animate-fade-in flex items-center">
                     <AlertTriangle className="w-5 h-5 mr-3 flex-shrink-0 text-yellow-600" />
                     <span>{error}</span>
                 </div>
             )}
             {submitError && (
-                <div className="mb-8 bg-gradient-to-r from-red-50 to-pink-50 border border-red-200 text-red-700 px-6 py-4 rounded-xl font-medium shadow-sm animate-fade-in flex items-center">
+                <div className="mb-8 glass-effect bg-gradient-to-r from-red-50/80 to-pink-50/80 border border-red-200/50 text-red-700 px-6 py-4 rounded-xl font-semibold shadow-modern animate-fade-in flex items-center">
                     <AlertTriangle className="w-5 h-5 mr-3 flex-shrink-0 text-red-500" />
                     <span>{submitError}</span>
                 </div>
@@ -194,35 +194,38 @@ const MenuPage = ({ apiBaseUrl, selectedHotel, handlePlaceOrderSuccess, handleBa
                 {/* Menu Items Column */}
                 <div className="lg:col-span-2 space-y-8">
                     {Object.keys(groupedItems).map(category => (
-                        <div key={category} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                            <div className="bg-gray-50 px-6 py-4 border-b border-gray-100">
-                                <h3 className="text-lg font-bold text-gray-800 uppercase tracking-wider">{category}</h3>
+                        <div key={category} className="glass-effect rounded-2xl shadow-modern border border-white/30 overflow-hidden card-modern">
+                            <div className="bg-gradient-to-r from-orange-50/80 to-amber-50/80 backdrop-blur-sm px-6 py-4 border-b border-gray-200/50">
+                                <h3 className="text-lg font-black text-gray-800 uppercase tracking-wider flex items-center gap-2">
+                                    <span>{category === 'Breakfast' ? '🌅' : category === 'Snacks' ? '🍟' : category === 'Indian' ? '🍛' : category === 'Drinks' ? '🥤' : category === 'Dessert' ? '🍰' : '🍽️'}</span>
+                                    {category}
+                                </h3>
                             </div>
-                            <div className="divide-y divide-gray-100">
+                            <div className="divide-y divide-gray-100/50 bg-white/40 backdrop-blur-sm">
                                 {groupedItems[category].map(item => {
                                     const currentQuantity = getItemQuantity(item._id);
 
                                     return (
-                                        <div key={item._id} className="p-6 flex items-center justify-between hover:bg-gray-50 transition-colors group">
+                                        <div key={item._id} className="p-6 flex items-center justify-between hover:bg-white/60 transition-all duration-300 group">
                                             <div className="flex-grow pr-4">
-                                                <h4 className="font-semibold text-gray-900 text-lg mb-1 group-hover:text-indigo-600 transition-colors">{item.name}</h4>
-                                                <p className="text-green-600 font-bold">₹{item.price.toFixed(2)}</p>
+                                                <h4 className="font-black text-gray-900 text-lg mb-1 group-hover:gradient-text transition-all duration-300">{item.name}</h4>
+                                                <p className="text-green-600 font-black text-lg">₹{item.price.toFixed(2)}</p>
                                             </div>
 
                                             {/* Quantity Controls */}
-                                            <div className="flex items-center bg-white rounded-lg border border-gray-200 shadow-sm">
+                                            <div className="flex items-center bg-white/80 backdrop-blur-sm rounded-xl border border-gray-200/50 shadow-sm">
                                                 {currentQuantity > 0 ? (
                                                     <>
                                                         <button
                                                             onClick={() => handleQuantityChange(item, 'REMOVE')}
-                                                            className="p-2 text-gray-500 hover:text-red-500 hover:bg-red-50 rounded-l-lg transition-colors"
+                                                            className="p-2.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-l-xl transition-all duration-300"
                                                         >
                                                             <Minus className="w-4 h-4" />
                                                         </button>
-                                                        <span className="w-8 text-center font-semibold text-gray-900">{currentQuantity}</span>
+                                                        <span className="w-10 text-center font-black text-gray-900">{currentQuantity}</span>
                                                         <button
                                                             onClick={() => handleQuantityChange(item, 'ADD')}
-                                                            className="p-2 text-gray-500 hover:text-green-500 hover:bg-green-50 rounded-r-lg transition-colors"
+                                                            className="p-2.5 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-r-xl transition-all duration-300"
                                                         >
                                                             <Plus className="w-4 h-4" />
                                                         </button>
@@ -230,9 +233,9 @@ const MenuPage = ({ apiBaseUrl, selectedHotel, handlePlaceOrderSuccess, handleBa
                                                 ) : (
                                                     <button
                                                         onClick={() => handleQuantityChange(item, 'SET_TO_ONE')}
-                                                        className="px-4 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors flex items-center"
+                                                        className="px-3 py-1.5 text-sm font-semibold text-orange-600 hover:bg-orange-50 rounded-lg transition-all duration-300 flex items-center shadow-sm hover:shadow-md"
                                                     >
-                                                        Add <Plus className="w-4 h-4 ml-1" />
+                                                        Add <Plus className="w-3 h-3 ml-1" />
                                                     </button>
                                                 )}
                                             </div>
@@ -246,44 +249,45 @@ const MenuPage = ({ apiBaseUrl, selectedHotel, handlePlaceOrderSuccess, handleBa
 
                 {/* Order Summary Sidebar */}
                 <div className="lg:col-span-1">
-                    <div className="sticky top-24 bg-white rounded-2xl shadow-elegant border border-gray-100 overflow-hidden">
-                        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4 text-white">
-                            <div className="flex items-center space-x-2">
+                    <div className="sticky top-24 glass-effect rounded-2xl shadow-modern border border-white/30 overflow-hidden card-modern">
+                        <div className="bg-gradient-to-r from-orange-600 via-red-600 to-amber-600 px-6 py-5 text-white relative overflow-hidden">
+                            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNGRkYiIGZpbGwtb3BhY2l0eT0iMC4xIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMCIvPjwvZz48L2c+PC9zdmc+')] opacity-20"></div>
+                            <div className="relative z-10 flex items-center space-x-2">
                                 <ShoppingCart className="w-6 h-6" />
-                                <h3 className="text-lg font-bold uppercase tracking-wide">Your Order</h3>
+                                <h3 className="text-lg font-black uppercase tracking-wide">Your Order</h3>
                             </div>
                         </div>
 
-                        <div className="p-6">
+                        <div className="p-6 bg-white/40 backdrop-blur-sm">
                             {/* Cart Items List */}
                             <div className="space-y-4 mb-6 max-h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
                                 {cart.length === 0 ? (
                                     <div className="text-center py-8 text-gray-400">
-                                        <div className="bg-gray-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <div className="bg-white/60 backdrop-blur-sm w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
                                             <ShoppingCart className="w-8 h-8 text-gray-300" />
                                         </div>
-                                        <p className="text-sm">Your cart is empty.</p>
-                                        <p className="text-xs mt-1">Add some delicious food!</p>
+                                        <p className="text-sm font-semibold">Your cart is empty.</p>
+                                        <p className="text-xs mt-1 font-medium">Add some delicious food!</p>
                                     </div>
                                 ) : (
                                     cart.map(item => (
-                                        <div key={item._id} className="flex justify-between items-center bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                        <div key={item._id} className="flex justify-between items-center glass-effect bg-white/60 backdrop-blur-sm p-4 rounded-xl border border-white/30 shadow-sm hover:shadow-md transition-all duration-300">
                                             <div className="flex-1">
-                                                <p className="font-semibold text-gray-900 text-sm">{item.name}</p>
-                                                <div className="flex items-center text-xs text-gray-500 mt-1">
-                                                    <span className="bg-white px-2 py-0.5 rounded border border-gray-200">Qty: {item.quantity}</span>
+                                                <p className="font-black text-gray-900 text-sm mb-1">{item.name}</p>
+                                                <div className="flex items-center text-xs text-gray-600 mt-1">
+                                                    <span className="bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full border border-gray-200/50 font-bold">Qty: {item.quantity}</span>
                                                 </div>
                                             </div>
-                                            <p className="font-bold text-indigo-600 text-sm">₹{(item.price * item.quantity).toFixed(2)}</p>
+                                            <p className="font-black text-indigo-600 text-base">₹{(item.price * item.quantity).toFixed(2)}</p>
                                         </div>
                                     ))
                                 )}
                             </div>
 
                             {/* Seats Reservation */}
-                            <div className="mb-6 pt-6 border-t border-gray-100">
-                                <label htmlFor="seats" className="block text-gray-700 font-bold mb-2 text-sm flex items-center">
-                                    <Clock className="w-4 h-4 mr-2 text-indigo-500" />
+                            <div className="mb-6 pt-6 border-t border-gray-200/50">
+                                <label htmlFor="seats" className="block text-gray-700 font-black mb-2 text-sm flex items-center">
+                                    <Clock className="w-4 h-4 mr-2 text-indigo-600" />
                                     Seats to Reserve
                                 </label>
                                 <div className="relative">
@@ -293,25 +297,25 @@ const MenuPage = ({ apiBaseUrl, selectedHotel, handlePlaceOrderSuccess, handleBa
                                         min="1"
                                         value={seatsToReserve}
                                         onChange={(e) => setSeatsToReserve(Math.max(1, parseInt(e.target.value) || 1))}
-                                        className="block w-full pl-4 pr-4 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-colors duration-200 font-semibold text-center"
+                                        className="block w-full pl-4 pr-4 py-2 border border-gray-200 rounded-lg leading-5 bg-white/80 backdrop-blur-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 sm:text-sm transition-all duration-200 font-semibold text-center shadow-sm hover:shadow-md"
                                         required
                                     />
                                 </div>
                             </div>
 
                             {/* Total Price */}
-                            <div className="flex justify-between items-center mb-6 bg-gray-50 p-4 rounded-xl border border-gray-200">
-                                <span className="text-gray-600 font-medium">Total Amount</span>
-                                <span className="text-2xl font-black text-gray-900">₹{totalAmount.toFixed(2)}</span>
+                            <div className="flex justify-between items-center mb-6 glass-effect bg-gradient-to-r from-orange-50/80 to-amber-50/80 backdrop-blur-sm p-5 rounded-xl border border-white/30 shadow-modern">
+                                <span className="text-gray-700 font-bold">Total Amount</span>
+                                <span className="text-3xl font-black gradient-text-food">₹{totalAmount.toFixed(2)}</span>
                             </div>
 
                             {/* Place Order Button */}
                             <button
                                 onClick={handlePlaceOrder}
                                 disabled={isCartEmpty || isSubmitting}
-                                className={`w-full py-4 px-6 rounded-xl font-bold text-white shadow-lg transition-all duration-300 transform active:scale-[0.98] flex items-center justify-center space-x-2 ${isCartEmpty || isSubmitting
+                                className={`w-full py-2.5 px-4 rounded-lg font-semibold text-white shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center space-x-2 btn-modern text-sm ${isCartEmpty || isSubmitting
                                         ? 'bg-gray-400 cursor-not-allowed shadow-none'
-                                        : 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 hover:shadow-xl animate-pulse-glow'
+                                        : 'bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 hover:from-green-700 hover:via-emerald-700 hover:to-teal-700 hover:shadow-lg'
                                     }`}
                             >
                                 {isSubmitting ? (
