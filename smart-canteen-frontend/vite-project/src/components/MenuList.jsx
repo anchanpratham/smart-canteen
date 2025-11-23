@@ -186,7 +186,7 @@ const MenuList = ({ apiBaseUrl, hotelId, hotelName }) => {
                             onClick={handleSubmitOrder}
                             className="w-full mt-6 bg-green-600 text-white py-3 rounded-lg text-lg font-semibold hover:bg-green-700 transition duration-150"
                         >
-                            Confirm Order & Reserve Seats
+                            Confirm Order & Reserve Seat
                         </button>
                     </>
                 )}

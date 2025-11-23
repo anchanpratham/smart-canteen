@@ -1,129 +1,140 @@
 import React, { useState } from 'react';
+import { Mail, Lock, Loader, AlertTriangle, Utensils } from 'lucide-react';
+import axios from 'axios';
+import Footer from './Footer';
 
-// Inline SVG for a clean, professional icon (e.g., a simple plate or checkmark)
-const FoodIcon = (props) => (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        {/* The 'Food Icon' is a stylized bowl/plate structure */}
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
-        {/* Line representing the tiffin content */}
-        <path fill="currentColor" stroke="none" d="M12 6a6 6 0 00-6 6h12a6 6 0 00-6-6z"/>
-    </svg>
-);
-
-
-// --- Login Page Component ---
-const LoginPage = ({ onLogin }) => {
+const LoginPage = ({ onLogin, onSwitchToSignUp, apiBaseUrl, setView }) => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
         setIsSubmitting(true);
 
-        // Simulate network delay for a better UI experience
-        setTimeout(() => {
-            // Password validation: at least one letter, one digit, and min 8 characters
-            const passwordHasLetter = /[a-zA-Z]/.test(password);
-            const passwordHasDigit = /\d/.test(password);
-            const passwordMinLength = password.length >= 8;
-            
-            const isPasswordValid = passwordHasLetter && passwordHasDigit && passwordMinLength;
-            
-            // MOCK AUTHENTICATION LOGIC: Requires @nmamit.in and a complex password
-            if (email.endsWith('@nmamit.in') && isPasswordValid) { 
-                // Call the onLogin handler from the parent App component
-                onLogin(); 
-            } else if (!email.endsWith('@nmamit.in')) {
-                setError('Invalid email domain. Please use an email ending in @nmamit.in.'); 
-            } else if (!isPasswordValid) {
-                setError('Password must be at least 8 characters long and contain both letters and numbers.');
-            } else {
-                setError('Invalid credentials. Please check your email and password.');
-            }
+        try {
+            const response = await axios.post(`${apiBaseUrl}/api/auth/login`, {
+                email,
+                password
+            });
+
+            // Login successful
+            const userRole = response.data.user.role;
+            onLogin(userRole);
+        } catch (err) {
+            // Check if the error object structure is available
+            const errorMessage = err.response?.data?.message || 'Login failed. Please check your credentials and try again.';
+            setError(errorMessage);
+        } finally {
             setIsSubmitting(false);
-        }, 800);
+        }
     };
 
     return (
-        // Styling is optimized to center the form within the content area defined by App.jsx
-        <div className="flex justify-center items-center h-full pt-16 pb-16">
-            <div className="w-full max-w-sm bg-white p-8 sm:p-10 rounded-3xl shadow-2xl transition duration-500 transform hover:scale-[1.01] border-t-4 border-indigo-600">
-                
-                {/* Header/Logo Area - Updated with new name and tagline */}
-                <div className="text-center mb-10">
-                    <FoodIcon className="mx-auto w-14 h-14 text-indigo-600 mb-3" />
-                    {/* Website Name */}
-                    <div className="text-3xl font-black text-gray-900 tracking-wider">TIFFIN <span className="text-indigo-600">ON TIME</span></div>
-                    {/* Tagline */}
-                    <p className="text-sm text-gray-500 mt-2 font-medium italic">"Order now, your idli is waiting for you!"</p>
-                </div>
+        <div className="min-vh-100 d-flex flex-column" style={{ backgroundColor: '#f5f7fa' }}>
 
-                <form onSubmit={handleSubmit}>
-                    <div className="mb-6">
-                        <label className="block text-gray-700 text-sm font-semibold mb-2" htmlFor="email">
-                            College Email
-                        </label>
-                        <input
-                            id="email"
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full p-3 border-2 border-gray-200 rounded-xl text-gray-800 leading-tight focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 text-base shadow-sm"
-                            placeholder="user@nmamit.in"
-                            required
-                            disabled={isSubmitting}
-                        />
-                    </div>
-                    
-                    <div className="mb-8">
-                        <label className="block text-gray-700 text-sm font-semibold mb-2" htmlFor="password">
-                            Password
-                        </label>
-                        <input
-                            id="password"
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full p-3 border-2 border-gray-200 rounded-xl text-gray-800 leading-tight focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 text-base shadow-sm"
-                            placeholder="Min 8 chars, incl. letters & numbers"
-                            required
-                            disabled={isSubmitting}
-                        />
-                    </div>
-                    
-                    {error && (
-                        <div className="mb-6 p-3 bg-red-100 border border-red-400 rounded-xl text-red-800 text-center font-medium transition duration-300">
-                            {error}
-                        </div>
-                    )}
-                    
-                    <div className="flex flex-col items-center justify-center">
-                        <button
-                            type="submit"
-                            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl text-lg transition duration-300 shadow-lg hover:shadow-xl disabled:bg-indigo-400 flex items-center justify-center transform hover:translate-y-[-1px]"
-                            disabled={isSubmitting}
-                        >
-                            {isSubmitting ? (
-                                <>
-                                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                    </svg>
-                                    Authenticating...
-                                </>
-                            ) : (
-                                'Log In'
-                            )}
-                        </button>
-                        <a href="#" className="text-gray-500 text-sm mt-5 hover:text-indigo-600 font-medium transition duration-150">
-                            Forgot Password?
-                        </a>
-                    </div>
-                </form>
+            {/* 1. Content Added to Blank Space: Introductory Message */}
+            <div className="text-center py-5" style={{ background: 'linear-gradient(to top, #f5f7fa, #ffffff)' }}>
+                <div className="container">
+                    <h4 className="fw-light text-secondary mb-0">Welcome Back! Pre-order your tiffin and skip the queue.</h4>
+                </div>
             </div>
+
+            {/* 3. Login Card (Centered) */}
+            <div className="d-flex align-items-start justify-content-center flex-grow-1 px-3 pb-5 pt-3">
+                <div className="card shadow-lg border-0" style={{ maxWidth: '22rem', width: '100%', borderRadius: '1rem' }}>
+                    <div className="card-body p-4 p-md-5">
+
+                        {/* Header Section */}
+                        <div className="text-center mb-4">
+                            <Utensils className="text-success mx-auto mb-3" style={{ width: '2rem', height: '2rem' }} />
+                            <h1 className="h4 fw-bold text-gray-900 mb-1">TIFFIN ON TIME</h1>
+                            <p className="lead fw-light text-muted small">"Order now, your idli is waiting for you!"</p>
+                        </div>
+
+                        {/* Error Message - Placed before the form */}
+                        {error && (
+                            <div className="alert alert-danger d-flex align-items-center py-2" role="alert">
+                                <AlertTriangle className="w-4 h-4 me-2" style={{ width: '1.25rem', height: '1.25rem' }} />
+                                <small>{error}</small>
+                            </div>
+                        )}
+
+                        {/* Form Section */}
+                        <form onSubmit={handleSubmit} className="mb-3">
+
+                            {/* Email Input */}
+                            <div className="mb-3">
+                                <div className="input-group input-group-lg">
+                                    <span className="input-group-text bg-white border-end-0">
+                                        <Mail className="w-5 h-5 text-secondary" style={{ width: '1.25rem', height: '1.25rem' }} />
+                                    </span>
+                                    <input
+                                        id="email"
+                                        type="email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        className="form-control border-start-0"
+                                        placeholder="College Email"
+                                        required
+                                        disabled={isSubmitting}
+                                    />
+                                </div>
+                                <div className="form-text text-start ms-2 mt-1 small">Try: admin@nmamit.in for admin access</div>
+                            </div>
+
+                            {/* Password Input */}
+                            <div className="mb-4">
+                                <div className="input-group input-group-lg">
+                                    <span className="input-group-text bg-white border-end-0">
+                                        <Lock className="w-5 h-5 text-secondary" style={{ width: '1.25rem', height: '1.25rem' }} />
+                                    </span>
+                                    <input
+                                        id="password"
+                                        type="password"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        className="form-control border-start-0"
+                                        placeholder="Password"
+                                        required
+                                        disabled={isSubmitting}
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Submit Button */}
+                            <div className="d-grid mb-3">
+                                <button
+                                    type="submit"
+                                    className={`btn btn-success btn-lg fw-bold ${isSubmitting ? 'disabled' : ''}`}
+                                    disabled={isSubmitting}
+                                >
+                                    {isSubmitting ? (
+                                        <>
+                                            <Loader className="w-5 h-5 me-2 animate-spin" style={{ width: '1.25rem', height: '1.25rem' }} />
+                                            Logging In...
+                                        </>
+                                    ) : (
+                                        'Log In'
+                                    )}
+                                </button>
+                            </div>
+
+                            {/* Additional Links - Moved to Header/Footer, simplified here */}
+                            <div className="d-flex justify-content-between small mt-3">
+                                <a href="#" className="text-secondary text-decoration-none">Forgot Password?</a>
+                                {/* Removed Admin/Signup buttons from card footer as they are now in the header */}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            {/* Footer */}
+            <Footer setView={setView} />
+
         </div>
     );
 };
