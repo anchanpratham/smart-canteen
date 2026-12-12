@@ -22,18 +22,38 @@ app.use(cors()); // Allows frontend (Vite/React) to communicate
 app.use(express.json()); // Allows parsing of JSON request bodies
 
 // 4. Database Connection Logic
+const cached = global.mongoose || (global.mongoose = { conn: null, promise: null });
+
 const connectDB = async () => {
-    try {
-        await mongoose.connect(process.env.MONGODB_URI);
-        console.log('MongoDB Connected Successfully! ✅'); 
-    } catch (err) {
-        console.error('MongoDB connection error:', err.message);
-        process.exit(1); 
-    }
+    if (cached.conn) {
+        return cached.conn;
+    }
+
+    if (!cached.promise) {
+        cached.promise = mongoose.connect(process.env.MONGODB_URI)
+            .then((connection) => {
+                cached.conn = connection;
+                console.log('MongoDB Connected Successfully! ✅');
+                return connection;
+            })
+            .catch((error) => {
+                cached.promise = null;
+                throw error;
+            });
+    }
+
+    return cached.promise;
 };
 
-// CRITICAL: Call the connection function to start the database connection
-connectDB(); 
+app.use(async (_req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        console.error('MongoDB connection error:', error.message);
+        res.status(503).send({ message: 'Database connection unavailable.' });
+    }
+});
 
 // =============================================================
 // 5. API ROUTES
@@ -152,18 +172,32 @@ app.get('/api/create-admin-dev', async (req, res) => {
     try {
         const existingAdmin = await User.findOne({ email: 'admin@nmamit.in' });
         if (existingAdmin) {
-            return res.status(200).send({ message: "Admin user already exists.", user: existingAdmin });
+            return res.status(200).send({
+                message: "Admin user already exists.",
+                user: {
+                    email: existingAdmin.email,
+                    name: existingAdmin.name,
+                    role: existingAdmin.role
+                }
+            });
         }
 
         const newAdmin = new User({
             email: 'admin@nmamit.in',
-            password: 'test1234', // Plain text for dev, bypass hashing
+            password: await bcrypt.hash('test1234', 10),
             name: 'Admin User',
             role: 'admin'
         });
 
         await newAdmin.save();
-        res.status(201).send({ message: "Admin user created successfully. REMOVE THIS ROUTE NOW!", user: newAdmin });
+        res.status(201).send({
+            message: "Admin user created successfully. REMOVE THIS ROUTE NOW!",
+            user: {
+                email: newAdmin.email,
+                name: newAdmin.name,
+                role: newAdmin.role
+            }
+        });
     } catch (error) {
         res.status(500).send({ message: "Error creating admin user", details: error.message });
     }
@@ -309,6 +343,10 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+}
+
+module.exports = app;

@@ -18,7 +18,7 @@ import Header from './components/Header'; // Header component
 // import './App.css'; 
 // import './index.css'; 
 
-const API_BASE_URL = "http://localhost:5000"; // Or your active Ngrok URL if sharing
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const App = () => {
     // State to manage overall application view and authentication
